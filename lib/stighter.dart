@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flame/input.dart';
 import 'package:flutter/material.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
@@ -31,6 +32,7 @@ class Stighter extends FlameGame
 
     addAll([cam, myWorld]);
     if (showJoystick) addJoystick();
+    if (showJoystick) addButtons();
 
     return super.onLoad();
   }
@@ -54,6 +56,25 @@ class Stighter extends FlameGame
     cam.viewport.add(joystick);
   }
 
+  void addButtons() {
+    // Make one purple circle that acts as the jump button.
+    final jumpButton = HudButtonComponent(
+      button: CircleComponent(
+        radius: 26,
+        paint: Paint()..color = const Color.fromARGB(255, 255, 255, 255),
+      ),
+      // Put the circle 32 pixels from the viewport's bottom-right corner.
+      position: Vector2(608, 328),
+      anchor: Anchor.bottomRight,
+      // Set the same jump flag that the keyboard controls use.
+      onPressed: () {
+        if (player.isOnGround) player.hasJumped = true;
+      },
+    );
+    // Keep the circle fixed on screen rather than inside the level.
+    cam.viewport.add(jumpButton);
+  }
+
   void updateJoystick() {
     switch (joystick.direction) {
       case JoystickDirection.left:
@@ -66,9 +87,7 @@ class Stighter extends FlameGame
       case JoystickDirection.downRight:
         player.horizontalMovement = 1;
         break;
-      case JoystickDirection.up:
-        player.hasJumped = true;
-        break;
+      // case JoystickDirection.up: player.hasJumped = true; break;
       default:
         player.horizontalMovement = 0;
         break;
