@@ -47,7 +47,8 @@ class Stighter extends FlameGame
       background: SpriteComponent(
         sprite: Sprite(images.fromCache('HUD/Joystick.png')),
       ),
-      margin: const EdgeInsets.only(left: 32, bottom: 32),
+      position: Vector2(32, 328),
+      anchor: Anchor.bottomLeft,
     );
     // add(joystick);
     cam.viewport.add(joystick);
