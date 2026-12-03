@@ -15,7 +15,7 @@ class Stighter extends FlameGame
   late final CameraComponent cam;
   Player player = Player();
   late JoystickComponent joystick;
-  bool showJoystick = false;
+  bool showJoystick = true;
 
   @override
   FutureOr<void> onLoad() async {
