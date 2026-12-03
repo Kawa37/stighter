@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="40" height="23" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="44">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="40" height="23" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="48">
  <tileset firstgid="1" source="stighter.tsx"/>
  <layer id="1" name="background" width="40" height="23">
   <data encoding="csv">
@@ -30,7 +30,6 @@
  </layer>
  <objectgroup id="3" name="Collisions">
   <object id="34" type="Platforms" x="448" y="192" width="96" height="16"/>
-  <object id="35" x="-32" y="48"/>
   <object id="37" type="Platforms" x="336" y="128" width="48" height="16"/>
   <object id="38" type="Platforms" x="144" y="128" width="64" height="16"/>
   <object id="40" x="400" y="208" width="32" height="32"/>
@@ -48,5 +47,6 @@
  <objectgroup id="2" name="SpawnPoints">
   <object id="5" name="Johny" type="Player" x="96" y="224" width="32" height="32"/>
   <object id="21" x="64" y="32" width="528"/>
+  <object id="46" name="Johny" type="Player" x="96" y="224" width="32" height="32"/>
  </objectgroup>
 </map>

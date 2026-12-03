@@ -15,7 +15,7 @@ class Stighter extends FlameGame
   late final CameraComponent cam;
   Player player = Player();
   late JoystickComponent joystick;
-  bool showJoystick = false;
+  bool showJoystick = true;
 
   @override
   FutureOr<void> onLoad() async {
@@ -49,7 +49,8 @@ class Stighter extends FlameGame
       ),
       margin: const EdgeInsets.only(left: 32, bottom: 32),
     );
-    add(joystick);
+    // add(joystick);
+    cam.viewport.add(joystick);
   }
 
   void updateJoystick() {
@@ -63,6 +64,9 @@ class Stighter extends FlameGame
       case JoystickDirection.upRight:
       case JoystickDirection.downRight:
         player.horizontalMovement = 1;
+        break;
+      case JoystickDirection.up:
+        player.hasJumped = true;
         break;
       default:
         player.horizontalMovement = 0;
